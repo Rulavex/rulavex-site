@@ -17,3 +17,8 @@ npm run dev
 npm run build
 npm run preview
 ```
+## Публикация
+
+Исходники и публикация сайта находятся в [Rulavex/rulavex-site](https://github.com/Rulavex/rulavex-site).
+После push в main GitHub Actions собирает проект и публикует только содержимое dist на https://rulavex.ru/.
+Домен хранится в public/CNAME и в настройках GitHub Pages.

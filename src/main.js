@@ -3,39 +3,12 @@ import '@fontsource-variable/inter'
 import './style.css'
 import './city.js'
 
-const modules = {
-  ai: [
-    'Уточните вопрос с помощью AI',
-    'AI помогает сформулировать вопрос к данным и подсказывает, что проверить в источниках.',
-    'Как изменился спрос рядом с выбранным адресом за месяц? Сравните его с прошлым месяцем и проверьте динамику в соседних кварталах.',
-  ],
-  data: [
-    'Сопоставьте данные из разных источников',
-    'В Rulavex Data можно объединить несколько наборов данных и сохранить связь наблюдений с источниками.',
-    'В двух отчётах расходятся цифры. Откройте исходные таблицы и проверьте, совпадают ли даты и границы района.',
-  ],
-  radar: [
-    'Посмотрите, что происходит рядом',
-    'Rulavex Radar показывает на карте, где заметили изменения. Так можно сравнить выбранное место с соседними кварталами.',
-    'В одном квартале вырос спрос. Посмотрите, отмечали ли такой же рост по соседству за тот же период.',
-  ],
-  api: [
-    'Обсудите подключение',
-    'Rulavex API предназначен для интеграции с другими системами. Условия доступа зависят от версии.',
-    'Чтобы добавить данные по районам в рабочий отчёт, сначала согласуйте список показателей и способ подключения.',
-  ],
-}
-
 const tabs = [...document.querySelectorAll('[role="tab"]')]
-const panel = document.querySelector('#panel')
 function selectTab(id) {
   tabs.forEach(tab => {
     tab.setAttribute('aria-selected', tab.id === id)
     tab.tabIndex = tab.id === id ? 0 : -1
-  })
-  panel.setAttribute('aria-labelledby', id)
-  panel.querySelectorAll('h3, p').forEach((el, i) => {
-    el.textContent = modules[id][i]
+    document.getElementById(tab.getAttribute('aria-controls')).hidden = tab.id !== id
   })
 }
 selectTab('ai')

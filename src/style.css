@@ -23,8 +23,8 @@ header { position: relative; z-index: 3 }
   align-items: center;
 }
 .bar { min-height: 86px; justify-content: space-between; font-size: 15px; font-weight: 550 }
-.brand { display: block; width: 154px; height: 48px; overflow: hidden; mix-blend-mode: multiply }
-.brand img { width: 121%; margin: -14.5% 0 0 -10%; filter: grayscale(1) contrast(1.3) }
+.brand { display: flex; align-items: center; width: 154px; height: 48px }
+.brand img { width: 100%; height: auto }
 nav { gap: clamp(24px, 3.2vw, 56px) }
 nav a, .actions a, footer a { display: inline-flex; align-items: center; min-height: 44px }
 .outline, .primary { gap: 20px; border-radius: 12px; font-weight: 600 }
@@ -72,8 +72,8 @@ h3 { font-size: clamp(24px, 2.2vw, 34px); letter-spacing: -.03em; margin-bottom:
 #tabs { display: flex; padding: 5px; background: var(--mist); border-radius: 14px; width: fit-content }
 [role=tab] { font-weight: 650; min-height: 46px; width: clamp(72px, 10vw, 144px); border-radius: 10px }
 [aria-selected=true] { background: var(--blue); color: white }
-#panel, #faq { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: start }
-#panel { margin-top: 32px; min-height: 200px; align-items: center }
+[role=tabpanel]:not([hidden]), #faq { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: start }
+[role=tabpanel]:not([hidden]) { margin-top: 32px; min-height: 200px; align-items: center }
 .example { padding: 30px; border-left: 3px solid var(--blue); background: var(--mist); border-radius: 0 14px 14px 0 }
 .example p { margin-top: 10px; color: var(--ink) }
 #use-cases { background: var(--ink) }
@@ -108,14 +108,13 @@ footer small { color: var(--secondary); font-weight: 450 }
   .primary { padding: 15px 16px; gap: 12px }
 }
 @media (max-width: 840px) {
-  .layout, #panel, #faq, .cases { grid-template-columns: 1fr; gap: 30px }
+  .layout, [role=tabpanel]:not([hidden]), #faq, .cases { grid-template-columns: 1fr; gap: 30px }
   .layout { max-width: 620px; padding-block: 46px }
   h1 { font-size: clamp(48px, 10vw, 74px); margin: 20px 0 }
   .lead { max-width: 34em }
   .actions { margin-top: 24px }
   .bar { min-height: 72px }
   .brand { width: 128px; height: 44px }
-  .brand img { margin-top: -13% }
   #faq h2 { margin: 0 }
   .cases p { margin-bottom: 18px }
   .cases h3 { margin-top: 14px }
@@ -149,7 +148,6 @@ footer small { color: var(--secondary); font-weight: 450 }
 }
 @media (max-width: 360px) {
   .brand { width: 102px }
-  .brand img { margin-top: -9% }
   .menu { margin-left: 10px }
   .actions { gap: 6px }
   .actions a { width: 100%; justify-content: center }
