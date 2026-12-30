@@ -1,3 +1,6 @@
+@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/inter';
+
 :root {
   --ink: #101f3e;
   --secondary: #485975;
@@ -375,7 +378,9 @@ h3 {
   width: fit-content
 }
 
-[role=tab] {
+#tabs a {
+  display: grid;
+  place-items: center;
   font-weight: 650;
   min-height: 46px;
   width: clamp(72px, 10vw, 144px)
@@ -394,7 +399,7 @@ h3 {
   gap: 10px;
 }
 
-[role=tab] {
+:where(#tabs) a:not([aria-selected=true]) {
   --cover: var(--mist);
   color: var(--ink)
 }
@@ -423,14 +428,18 @@ h3 {
   scale: .97
 }
 
-[role=tabpanel]:not([hidden]) {
+.module {
+  scroll-margin-top: 85px;
+}
+
+.module:not([hidden]) {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 7%;
   align-items: start
 }
 
-[role=tabpanel]:not([hidden]) {
+.module:not([hidden]) {
   margin-top: 32px;
   min-height: 200px;
   align-items: center
@@ -563,7 +572,7 @@ footer small {
     animation-delay: .1s
   }
 
-  [role=tabpanel]:not([hidden]),
+  .module:not([hidden]),
   .pin[aria-pressed=true]::after {
     animation: rise .32s ease-out
   }
@@ -600,7 +609,7 @@ footer small {
 @media (max-width: 840px) {
 
   .layout,
-  [role=tabpanel]:not([hidden]),
+  .module:not([hidden]),
   .cases {
     grid-template-columns: 1fr;
     gap: 30px
@@ -666,7 +675,7 @@ footer small {
     width: 100%
   }
 
-  [role=tab] {
+  #tabs a {
     flex: 1
   }
 

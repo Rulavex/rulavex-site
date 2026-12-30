@@ -7,14 +7,15 @@
   <link rel="icon" href="/favicon.ico">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://rulavex.ru/">
+  <link rel="stylesheet" href="/src/style.css">
   <title>Rulavex | Геоаналитика для бизнеса и городские данные на карте</title>
-  <meta name="description" content="Узнайте, как сравнить кварталы и проверить данные о спросе по источникам на примере интерактивной схемы Томска">
+  <meta name="description" content="Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники данных о городе">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="Rulavex">
   <meta property="og:url" content="https://rulavex.ru/">
   <meta property="og:title" content="Rulavex | Геоаналитика для бизнеса и городские данные на карте">
-  <meta property="og:description" content="Узнайте, как сравнить кварталы и проверить данные о спросе по источникам на примере интерактивной схемы Томска">
+  <meta property="og:description" content="Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники данных о городе">
   <meta property="og:image" content="https://rulavex.ru/social.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -23,11 +24,49 @@
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "WebSite",
-      "url": "https://rulavex.ru/",
-      "name": "Rulavex",
-      "inLanguage": "ru-RU",
-      "description": "Узнайте, как сравнить кварталы и проверить данные о спросе по источникам на примере интерактивной схемы Томска"
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://rulavex.ru/#website",
+          "url": "https://rulavex.ru/",
+          "name": "Rulavex",
+          "inLanguage": "ru-RU",
+          "description": "Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники данных о городе"
+        },
+        {
+          "@type": "WebPage",
+          "@id": "https://rulavex.ru/#page",
+          "url": "https://rulavex.ru/",
+          "name": "Rulavex | Геоаналитика для бизнеса и городские данные на карте",
+          "description": "Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники данных о городе",
+          "inLanguage": "ru-RU",
+          "isPartOf": {
+            "@id": "https://rulavex.ru/#website"
+          },
+          "hasPart": [
+            {
+              "@type": "WebPageElement",
+              "name": "Rulavex AI",
+              "url": "https://rulavex.ru/#panel-ai"
+            },
+            {
+              "@type": "WebPageElement",
+              "name": "Rulavex Data",
+              "url": "https://rulavex.ru/#panel-data"
+            },
+            {
+              "@type": "WebPageElement",
+              "name": "Rulavex Radar",
+              "url": "https://rulavex.ru/#panel-radar"
+            },
+            {
+              "@type": "WebPageElement",
+              "name": "Rulavex API",
+              "url": "https://rulavex.ru/#panel-api"
+            }
+          ]
+        }
+      ]
     }
   </script>
 </head>
@@ -43,12 +82,12 @@
         <div class="copy">
           <p class="label"><i></i> Геоаналитика для бизнеса</p>
           <h1>Городские <br>данные <br><em>на карте</em></h1>
-          <p class="lead">Rulavex помогает сравнивать кварталы, оценивать спрос и проверять выводы по источникам</p>
+          <p class="lead">Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники городских данных</p>
         </div>
-        <figure id="map" aria-label="Интерактивная схема Томска">
+        <figure id="map" aria-label="Условная схема кварталов Томска">
           <div class="scene">
-            <svg viewBox="0 0 700 550" aria-hidden="true" id="city"></svg>
-            <div id="signals" role="group" aria-label="Точки на схеме">
+            <svg viewBox="0 0 700 550" aria-hidden="true" id="city"><!-- city-map --></svg>
+            <div id="signals" hidden role="group" aria-label="Точки на схеме">
               <button class="pin" aria-pressed="false" aria-label="Университетский кластер" style="left:21.7%;top:50%"><span class="sweep">A</span></button>
               <button class="pin" aria-pressed="true" aria-label="Центральный район" style="left:64.1%;top:40.9%"><span class="sweep">B</span></button>
               <button class="pin" aria-pressed="false" aria-label="Городской сигнал" style="left:64.1%;top:77.3%"><span class="sweep">C</span></button>
@@ -60,26 +99,26 @@
     <section id="platform" class="wrap section">
       <p class="label" id="how">Платформа</p>
       <h2>Как работает Rulavex</h2>
-      <div id="tabs" role="tablist" aria-label="Модули платформы">
-        <button class="sweep" role="tab" id="ai" aria-controls="panel-ai" aria-selected="true">AI</button>
-        <button class="sweep" role="tab" id="data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Data</button>
-        <button class="sweep" role="tab" id="radar" aria-controls="panel-radar" aria-selected="false" tabindex="-1">Radar</button>
-        <button class="sweep" role="tab" id="api" aria-controls="panel-api" aria-selected="false" tabindex="-1">API</button>
+      <div id="tabs" role="navigation" aria-label="Модули платформы">
+        <a class="sweep" id="ai" href="#panel-ai">AI</a>
+        <a class="sweep" id="data" href="#panel-data">Data</a>
+        <a class="sweep" id="radar" href="#panel-radar">Radar</a>
+        <a class="sweep" id="api" href="#panel-api">API</a>
       </div>
-      <div id="panel-ai" role="tabpanel" aria-labelledby="ai" tabindex="0">
-        <div><h3>Уточните вопрос с помощью AI</h3><p>AI помогает сформулировать вопрос к данным и подсказывает, что проверить в источниках</p></div>
+      <div id="panel-ai" class="module" aria-labelledby="ai" tabindex="0">
+        <div><h3>Rulavex AI помогает уточнить вопрос</h3><p>Опишите, что хотите узнать о районе, и AI подскажет, какие данные стоит проверить</p></div>
         <div class="example"><strong>Пример</strong><p>Как изменился спрос рядом с выбранным адресом за месяц? Сравните его с прошлым месяцем и проверьте динамику в соседних кварталах</p></div>
       </div>
-      <div id="panel-data" role="tabpanel" aria-labelledby="data" tabindex="0" hidden>
-        <div><h3>Сопоставьте данные из разных источников</h3><p>В Rulavex Data можно объединить несколько наборов данных и сохранить связь наблюдений с источниками</p></div>
+      <div id="panel-data" class="module" aria-labelledby="data" tabindex="0">
+        <div><h3>Rulavex Data объединяет источники</h3><p>При сравнении нескольких наборов данных можно проследить, из какого источника взято наблюдение</p></div>
         <div class="example"><strong>Пример</strong><p>Если в двух отчётах расходятся цифры, откройте исходные таблицы и проверьте, совпадают ли даты и границы района</p></div>
       </div>
-      <div id="panel-radar" role="tabpanel" aria-labelledby="radar" tabindex="0" hidden>
-        <div><h3>Посмотрите, что происходит рядом</h3><p>Rulavex Radar показывает на карте, где заметили изменения, и помогает сравнить выбранное место с соседними кварталами</p></div>
+      <div id="panel-radar" class="module" aria-labelledby="radar" tabindex="0">
+        <div><h3>Rulavex Radar показывает изменения на карте</h3><p>Сравните выбранный адрес с соседними кварталами и посмотрите, где ещё заметили похожие изменения</p></div>
         <div class="example"><strong>Пример</strong><p>Если в одном квартале вырос спрос, посмотрите, отмечали ли такой же рост по соседству за тот же период</p></div>
       </div>
-      <div id="panel-api" role="tabpanel" aria-labelledby="api" tabindex="0" hidden>
-        <div><h3>Обсудите подключение</h3><p>Rulavex API предназначен для связи с другими системами, а условия доступа зависят от версии</p></div>
+      <div id="panel-api" class="module" aria-labelledby="api" tabindex="0">
+        <div><h3>Rulavex API для интеграций</h3><p>API предназначен для связи с другими системами, а условия доступа зависят от версии</p></div>
         <div class="example"><strong>Пример</strong><p>Чтобы добавить данные по районам в рабочий отчёт, сначала согласуйте список показателей и способ подключения</p></div>
       </div>
     </section>
@@ -88,9 +127,9 @@
         <p class="label">Сценарии</p>
         <h2>Задачи для бизнеса</h2>
         <div class="cases">
-          <a href="#map"><small>01 / Карта</small><h3>Оценить место</h3><p>Выберите точку на схеме и посмотрите, какие кварталы находятся рядом</p><b>К схеме Томска ↗</b></a>
-          <a href="#platform" data-tab="data"><small>02 / Data</small><h3>Сверить источники</h3><p>Если две таблицы показывают разный спрос, проверьте, за какой период собраны данные в каждой из них</p><b>О модуле Data ↗</b></a>
-          <a href="#platform" data-tab="ai"><small>03 / AI</small><h3>Проверить гипотезу</h3><p>Спрос вырос только в одном квартале или во всём районе? Уточните, какие показатели стоит сравнить</p><b>О модуле AI ↗</b></a>
+          <a href="#map"><small>01 / Карта</small><h3>Оценить место</h3><p>На условной схеме Томска можно посмотреть, какие кварталы находятся рядом с выбранной точкой</p><b>К схеме Томска ↗</b></a>
+          <a href="#panel-data"><small>02 / Data</small><h3>Сверить источники</h3><p>Если две таблицы показывают разный спрос, проверьте, за какой период собраны данные в каждой из них</p><b>О модуле Data ↗</b></a>
+          <a href="#panel-ai"><small>03 / AI</small><h3>Проверить гипотезу</h3><p>Спрос вырос только в одном квартале или во всём районе? Уточните, какие показатели стоит сравнить</p><b>О модуле AI ↗</b></a>
         </div>
       </div>
     </section>

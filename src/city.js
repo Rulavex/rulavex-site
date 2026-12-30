@@ -12,7 +12,10 @@ function slab(x, y, width, depth, height, color, base = 0) {
   const corner = (dx, dy) => project(x + dx * width / 2, y + dy * depth / 2, base + height)
   const a = corner(-1, -1), b = corner(1, -1), c = corner(1, 1), d = corner(-1, 1)
   const lower = ([u, v]) => [u, v + height]
-  const face = (n, ...points) => '<polygon fill="' + palettes[color][n] + '" points="' + points.join(' ') + '"/>'
+  const face = (n, ...points) => {
+    const coords = points.map(point => point.map(value => Math.round(value * 100) / 100)).join(' ')
+    return `<polygon fill="${palettes[color][n]}" points="${coords}"/>`
+  }
   return face(1, d, c, lower(c), lower(d)) + face(2, c, b, lower(b), lower(c)) + face(0, a, b, c, d)
 }
 
@@ -42,7 +45,7 @@ for (let row = -5; row <= 5; row++) {
   }
 }
 const bridges = [-2, 1].map(x => slab(x, 0, .22, 1.15, 6, 'white')).join('')
-document.querySelector('#city').innerHTML = `
+export const cityMap = `
   <path id="grid" d="${grid}" stroke="#c1d5fb" fill="none"/>
   <path d="M-50 73L750 477" stroke="#92cdff" stroke-width="85"/>
   <path d="M-50 73L750 477" stroke="white" stroke-dasharray="14 12" fill="none"/>
