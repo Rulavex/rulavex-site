@@ -31,9 +31,7 @@ a {
   text-decoration: none
 }
 
-button,
-input,
-label {
+button {
   cursor: pointer
 }
 
@@ -66,10 +64,7 @@ header .bar {
 }
 
 .bar,
-.layers,
-label,
-.label,
-figcaption {
+.label {
   display: flex;
   align-items: center;
 }
@@ -99,17 +94,11 @@ footer a {
   min-height: 44px
 }
 
-.hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none
-}
-
 .layout {
   display: grid;
   grid-template-columns: 41% 59%;
   align-items: center;
-  padding-block: clamp(58px, 5.4vw, 94px)
+  padding-block: clamp(36px, 3.8vw, 64px)
 }
 
 .label,
@@ -126,29 +115,16 @@ small,
 
 .label::before {
   content: '';
-  width: 26px;
+  width: 24px;
   height: 2px;
   background: currentColor
-}
-
-.copy .label::before {
-  display: none
-}
-
-i {
-  width: 8px;
-  height: 8px;
-  background: var(--blue);
-  box-shadow: 0 0 0 5px #dee9ff;
-  border-radius: 50%;
-  margin-left: 5px
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--display);
-  font-weight: 760;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -.045em;
   text-wrap: balance
@@ -157,7 +133,7 @@ h3 {
 h1 {
   font-size: clamp(56px, 6.35vw, 96px);
   line-height: 1.01;
-  margin: 26px 0
+  margin: 24px 0
 }
 
 em {
@@ -181,21 +157,56 @@ figure {
   isolation: isolate
 }
 
-figcaption {
+.sr-only {
   position: absolute;
-  top: 0;
-  right: 0;
-  font-size: 13px;
-  gap: 10px;
-  color: var(--secondary);
-  z-index: 1
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
-figcaption strong {
-  color: var(--ink);
+.comparison:not([hidden]) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: -3% 4% 0;
+  position: relative;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.comparison strong {
   font-size: 15px;
-  border-right: 1px solid #afbfdb;
-  padding-right: 10px
+  font-weight: 600;
+}
+
+.comparison p {
+  font-size: 13px;
+}
+
+.counts {
+  display: flex;
+  gap: 16px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.counts span {
+  padding: 6px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.counts [aria-current] {
+  border-color: currentColor;
+  color: var(--blue);
+}
+
+#blocks .nearby {
+  stroke: var(--blue);
+  stroke-width: 1.4;
 }
 
 .scene {
@@ -239,7 +250,7 @@ figcaption strong {
 }
 
 .pin[aria-pressed=true]::after {
-  content: attr(aria-label);
+  content: attr(data-caption);
   position: absolute;
   bottom: calc(100% + 10px);
   left: 50%;
@@ -256,120 +267,19 @@ figcaption strong {
   pointer-events: none;
 }
 
-.layers {
-  width: fit-content;
-  margin: -4% auto 0;
-  position: relative;
-  background: white;
-  padding: 5px 12px;
-  border-radius: 15px;
-  border: 1px solid var(--line);
-  box-shadow: 0 8px 24px #123b8d0d
-}
-
-label {
-  min-height: 44px;
-  padding: 0 13px;
-  gap: 8px;
-  font-size: 14px;
-  font-weight: 550
-}
-
-.layers label {
-  position: relative
-}
-
-.layers input {
-  position: absolute;
-  width: 100%;
-  height: 100%;
-  inset: 0;
-  margin: 0;
-  opacity: 0;
-  z-index: 1
-}
-
-.check {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: 32px;
-  height: 32px;
-  border: 2px solid #8698b7;
-  border-radius: 7px;
-  background: #f3f5fa;
-  box-shadow: 0 3px 6px #101f3e25;
-}
-
-.check::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(135deg, #ffffff4d, #ffffff1a);
-  opacity: 0;
-}
-
-.check svg {
-  width: 92%;
-  fill: none;
-  stroke: white;
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  position: relative
-}
-
-.check path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1
-}
-
-input:checked+.check {
-  border-color: var(--blue);
-  background: var(--blue)
-}
-
-input:checked+.check::before {
-  opacity: 1
-}
-
-input:checked+.check path {
-  stroke-dashoffset: 0
-}
-
-input:focus-visible+.check {
-  outline: 3px solid #aa4400;
-  outline-offset: 3px
-}
-
-@media (forced-colors: active) {
-  .layers input {
-    position: static;
-    width: 22px;
-    height: 22px;
-    opacity: 1
-  }
-
-  .check {
-    display: none
-  }
-}
-
 .section {
-  padding-block: clamp(64px, 7vw, 112px)
+  padding-block: clamp(48px, 5vw, 80px)
 }
 
 h2 {
-  font-size: clamp(36px, 4vw, 62px);
-  margin: 16px 0 40px
+  font-size: clamp(32px, 3.6vw, 54px);
+  margin: 12px 0 28px
 }
 
 h3 {
-  font-size: clamp(24px, 2.2vw, 34px);
+  font-size: clamp(24px, 2vw, 30px);
   letter-spacing: -.03em;
-  margin-bottom: 16px
+  margin-bottom: 12px
 }
 
 #tabs {
@@ -435,18 +345,13 @@ h3 {
 .module:not([hidden]) {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 7%;
+  gap: 6%;
+  margin-top: 24px;
   align-items: start
 }
 
-.module:not([hidden]) {
-  margin-top: 32px;
-  min-height: 200px;
-  align-items: center
-}
-
 .example {
-  padding: 30px;
+  padding: 24px;
   border-left: 3px solid var(--blue);
   background: var(--mist);
   border-radius: 0 14px 14px 0
@@ -461,42 +366,57 @@ h3 {
   background: var(--ink)
 }
 
-#use-cases h2,
-.cases {
-  color: white
+#approach {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8%;
+  color: white;
 }
 
 #use-cases .label,
-.cases b,
-.cases small {
-  color: #97bdff
-}
-
-.cases {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 5%
+.cases small,
+.cases span {
+  color: #a5c4ff
 }
 
 .cases a {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid #455575;
-  padding: 24px 0 12px
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: baseline;
+  gap: 24px;
+  padding-block: 24px;
+}
+
+.cases a:first-child {
+  padding-top: 0
+}
+
+.cases a:last-child {
+  padding-bottom: 0
+}
+
+.cases a + a {
+  border-top: 1px solid #394b6c
+}
+
+.cases small {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
 }
 
 .cases h3 {
-  margin-top: 24px
+  font-size: clamp(22px, 1.8vw, 26px);
+  margin-bottom: 8px;
 }
 
 .cases p {
   color: #d0daeb;
-  margin-bottom: 30px
+  text-wrap: pretty;
 }
 
-.cases b {
-  margin-top: auto;
-  font-size: 15px
+.cases span {
+  font-size: 22px;
+  line-height: 1;
 }
 
 footer {
@@ -520,13 +440,8 @@ footer small {
     color: white
   }
 
-  label:hover .check {
-    transform: scale(1.05)
-  }
-
-  .cases a:hover b {
-    color: white;
-    text-decoration: underline
+  .cases a:hover h3 {
+    color: #a5c4ff;
   }
 }
 
@@ -545,22 +460,8 @@ footer small {
     transition: color .4s, background-position .4s cubic-bezier(.3, 1, .8, 1), scale .2s
   }
 
-  .check {
-    transition: transform .2s, background-color .5s, border-color .5s
-  }
-
-  .check path {
-    transition: stroke-dashoffset .3s ease
-  }
-
-  input:checked+.check::before {
-    animation: shine 1.8s ease-in-out 2
-  }
-
-  #blocks,
-  #signals,
-  #grid {
-    transition: opacity .32s, visibility .32s
+  #blocks [data-lot] {
+    transition: stroke .25s ease, stroke-width .25s ease
   }
 
   .copy,
@@ -577,14 +478,8 @@ footer small {
     animation: rise .32s ease-out
   }
 
-  .cases a:hover {
-    transform: translateY(-4px)
-  }
-
-  @keyframes shine {
-    50% {
-      opacity: .35
-    }
+  .cases a:hover span {
+    transform: translate(3px, -3px)
   }
 
   @keyframes rise {
@@ -609,10 +504,9 @@ footer small {
 @media (max-width: 840px) {
 
   .layout,
-  .module:not([hidden]),
-  .cases {
+  .module:not([hidden]) {
     grid-template-columns: 1fr;
-    gap: 30px
+    gap: 20px
   }
 
   .layout {
@@ -638,21 +532,17 @@ footer small {
     height: 44px
   }
 
-  .cases p {
-    margin-bottom: 18px
+  #approach {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 
-  .cases h3 {
-    margin-top: 14px
+  .cases a {
+    gap: 12px;
   }
 
-  .cases {
-    gap: 18px
-  }
-
-  figcaption {
-    position: static;
-    justify-content: center
+  .comparison:not([hidden]) {
+    margin: 0;
   }
 }
 
@@ -720,23 +610,6 @@ footer small {
     max-width: 108px
   }
 
-  .layers {
-    padding: 2px 6px;
-    margin-top: 0
-  }
-
-  label {
-    font-size: 12px;
-    padding: 0 6px;
-    gap: 5px
-  }
-
-  .check {
-    width: 22px;
-    height: 22px;
-    border-radius: 5px
-  }
-
   .example {
     padding: 20px
   }
@@ -745,14 +618,5 @@ footer small {
 @media (max-width: 360px) {
   .brand {
     width: 102px
-  }
-
-  label {
-    padding: 0 3px
-  }
-
-  .check {
-    width: 19px;
-    height: 19px
   }
 }

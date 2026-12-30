@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="canonical" href="https://rulavex.ru/">
   <link rel="stylesheet" href="/src/style.css">
-  <title>Rulavex | Геоаналитика для бизнеса и городские данные на карте</title>
+  <title>Rulavex | Геоаналитика для бизнеса и данные города на карте</title>
   <meta name="description" content="Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники данных о городе">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
@@ -80,19 +80,27 @@
     <section class="hero">
       <div class="wrap layout">
         <div class="copy">
-          <p class="label"><i></i> Геоаналитика для бизнеса</p>
+          <p class="label">Геоаналитика для бизнеса</p>
           <h1>Данные <br>города <br><em>на карте</em></h1>
-          <p class="lead">Rulavex помогает сравнивать кварталы, оценивать спрос и проверять источники городских данных</p>
+          <p class="lead">Rulavex помогает сравнить кварталы, оценить спрос и проверить источники данных</p>
         </div>
         <figure id="map" aria-label="Условная схема кварталов Томска">
           <div class="scene">
             <svg viewBox="0 0 700 550" aria-hidden="true" id="city"><!-- city-map --></svg>
             <div id="signals" hidden role="group" aria-label="Точки на схеме">
-              <button class="pin" aria-pressed="false" aria-label="Университетский кластер" style="left:21.7%;top:50%"><span class="sweep">A</span></button>
-              <button class="pin" aria-pressed="true" aria-label="Центральный район" style="left:64.1%;top:40.9%"><span class="sweep">B</span></button>
-              <button class="pin" aria-pressed="false" aria-label="Городской сигнал" style="left:64.1%;top:77.3%"><span class="sweep">C</span></button>
+              <button class="pin" data-center="-1,1" aria-pressed="false" data-place="Университет" style="left:21.7%;top:50%"><span class="sweep">A</span></button>
+              <button class="pin" data-center="0,-1" aria-pressed="true" data-place="Центр" style="left:64.1%;top:40.9%"><span class="sweep">B</span></button>
+              <button class="pin" data-center="2,1" aria-pressed="false" data-place="Набережная" style="left:64.1%;top:77.3%"><span class="sweep">C</span></button>
             </div>
           </div>
+          <figcaption class="comparison" hidden>
+            <div>
+              <strong>Здания в четырёх кварталах</strong>
+              <p>Пример на условной схеме Томска</p>
+            </div>
+            <div class="counts"></div>
+            <span class="sr-only" role="status"></span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -106,30 +114,44 @@
         <a class="sweep" id="api" href="#panel-api">API</a>
       </div>
       <div id="panel-ai" class="module" aria-labelledby="ai" tabindex="0">
-        <div><h3>Rulavex AI помогает уточнить вопрос</h3><p>Опишите, что хотите узнать о районе, и AI подскажет, какие данные стоит проверить</p></div>
-        <div class="example"><strong>Пример</strong><p>Как изменился спрос рядом с выбранным адресом за месяц? Сравните его с прошлым месяцем и проверьте динамику в соседних кварталах</p></div>
+        <div><h3>Уточните вопрос с помощью AI</h3><p>Опишите, что хотите узнать о районе, и AI подскажет, какие данные проверить</p></div>
+        <div class="example"><strong>Пример</strong><p>Как изменился спрос за месяц? Сравните показатели у выбранного адреса и в соседних кварталах за этот и прошлый месяцы</p></div>
       </div>
       <div id="panel-data" class="module" aria-labelledby="data" tabindex="0">
-        <div><h3>Rulavex Data объединяет источники</h3><p>При сравнении нескольких наборов данных можно проследить, из какого источника взято наблюдение</p></div>
+        <div><h3>Проверьте источник данных</h3><p>В модуле Data можно сопоставить сведения и узнать, из какого источника взято наблюдение</p></div>
         <div class="example"><strong>Пример</strong><p>Если в двух отчётах расходятся цифры, откройте исходные таблицы и проверьте, совпадают ли даты и границы района</p></div>
       </div>
       <div id="panel-radar" class="module" aria-labelledby="radar" tabindex="0">
-        <div><h3>Rulavex Radar показывает изменения на карте</h3><p>Сравните выбранный адрес с соседними кварталами и посмотрите, где ещё заметили похожие изменения</p></div>
+        <div><h3>Сравните соседние кварталы</h3><p>На карте Radar видно, в каких кварталах заметили похожие изменения</p></div>
         <div class="example"><strong>Пример</strong><p>Если в одном квартале вырос спрос, посмотрите, отмечали ли такой же рост по соседству за тот же период</p></div>
       </div>
       <div id="panel-api" class="module" aria-labelledby="api" tabindex="0">
-        <div><h3>Rulavex API для интеграций</h3><p>API предназначен для связи с другими системами, а условия доступа зависят от версии</p></div>
+        <div><h3>Обсудите подключение</h3><p>API предназначен для связи с другими системами, а условия доступа зависят от версии</p></div>
         <div class="example"><strong>Пример</strong><p>Чтобы добавить данные по районам в рабочий отчёт, сначала согласуйте список показателей и способ подключения</p></div>
       </div>
     </section>
     <section id="use-cases">
       <div class="wrap section" id="approach">
-        <p class="label">Сценарии</p>
-        <h2>Задачи для бизнеса</h2>
+        <div class="case-intro">
+          <p class="label">Сценарии</p>
+          <h2>Как сравнить места для бизнеса</h2>
+        </div>
         <div class="cases">
-          <a href="#map"><small>01 / Карта</small><h3>Оценить место</h3><p>На условной схеме Томска можно посмотреть, какие кварталы находятся рядом с выбранной точкой</p><b>К схеме Томска ↗</b></a>
-          <a href="#panel-data"><small>02 / Data</small><h3>Сверить источники</h3><p>Если две таблицы показывают разный спрос, проверьте, за какой период собраны данные в каждой из них</p><b>О модуле Data ↗</b></a>
-          <a href="#panel-ai"><small>03 / AI</small><h3>Проверить гипотезу</h3><p>Спрос вырос только в одном квартале или во всём районе? Уточните, какие показатели стоит сравнить</p><b>О модуле AI ↗</b></a>
+          <a href="#map">
+            <small>01</small>
+            <div><h3>Оценить окружение</h3><p>Сравните застройку вокруг трёх точек на условной схеме Томска</p></div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#panel-data">
+            <small>02</small>
+            <div><h3>Сверить источники</h3><p>Прежде чем сравнивать спрос, проверьте, за один ли период собраны данные</p></div>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#panel-ai">
+            <small>03</small>
+            <div><h3>Проверить гипотезу</h3><p>Какие показатели помогут понять, вырос ли спрос в одном квартале или во всём районе?</p></div>
+            <span aria-hidden="true">↗</span>
+          </a>
         </div>
       </div>
     </section>

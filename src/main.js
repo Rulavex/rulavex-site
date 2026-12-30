@@ -54,8 +54,35 @@ selectTab(tabs[0])
 syncFragment()
 window.addEventListener('hashchange', syncFragment)
 
-document.querySelector('#signals').hidden = false
-const pins = document.querySelectorAll('.pin')
-pins.forEach(pin => {
-  pin.onclick = () => pins.forEach(point => point.setAttribute('aria-pressed', point === pin))
+// Compare the selected block and its three neighbours on the same riverbank.
+const blocks = new Map([...document.querySelectorAll('[data-lot]')].map(lot => [lot.dataset.lot, lot]))
+const counts = document.querySelector('.counts')
+const areas = [...document.querySelectorAll('.pin')].map(pin => {
+  const [x, y] = pin.dataset.center.split(',').map(Number)
+  const lots = [[x, y], [x - 1, y], [x + 1, y], [x, y + Math.sign(y)]]
+    .map(position => blocks.get(position.join(',')))
+  const total = lots.reduce((sum, lot) => sum + Number(lot.dataset.buildings), 0)
+  const entry = document.createElement('span')
+  entry.textContent = `${pin.textContent} · ${total}`
+  counts.append(entry)
+  pin.dataset.caption = `${pin.dataset.place} · ${total} зданий`
+  pin.setAttribute('aria-label', `${pin.textContent}, ${pin.dataset.place}, ${total} зданий в четырёх кварталах на схеме`)
+  return { pin, lots, entry }
 })
+
+function showArea(selected) {
+  for (const { pin, entry } of areas) {
+    pin.setAttribute('aria-pressed', pin === selected.pin)
+    if (pin === selected.pin) entry.setAttribute('aria-current', 'true')
+    else entry.removeAttribute('aria-current')
+  }
+  for (const lot of blocks.values()) lot.classList.toggle('nearby', selected.lots.includes(lot))
+  document.querySelector('.comparison [role=status]').textContent = selected.pin.getAttribute('aria-label')
+}
+
+for (const area of areas) {
+  area.pin.onclick = () => showArea(area)
+  if (area.pin.getAttribute('aria-pressed') === 'true') showArea(area)
+}
+document.querySelector('#signals').hidden = false
+document.querySelector('.comparison').hidden = false

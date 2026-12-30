@@ -29,19 +29,22 @@ for (let row = -5; row <= 5; row++) {
     const y = row - x
     if (Math.abs(x - y) > 4 || y === 0) continue
     const park = (x === 1 && y === -1) || (x === -2 && y === 1)
-    city += slab(x, y, .89, .89, 5, park ? 'park' : 'land')
+    let lot = slab(x, y, .89, .89, 5, park ? 'park' : 'land')
+    let buildings = 0
     for (const [dx, dy] of [[-.2,-.2], [-.2,.2], [.2,-.2], [.2,.2]]) {
       const seed = Math.abs(x * 13 + y * 7 + dx * 15 + dy * 10)
       if (park || seed % 7 === 0) {
-        city += slab(x + dx, y + dy, .28, .29, 5, 'park', 5)
+        lot += slab(x + dx, y + dy, .28, .29, 5, 'park', 5)
         continue
       }
       const feature = (x === 0 && y === -1 || x === -1 && y === 1 || x === 2 && y === 1) && dx === dy && dx < 0
       const height = feature ? 59 : 10 + seed * 17 % 36
       const color = feature ? 'blue' : seed % 3 ? 'white' : 'ice'
-      city += slab(x + dx, y + dy, .29, .32, height, color, 5)
-      if (height > 30) city += slab(x + dx, y + dy, .17, .2, 4, color, height + 5)
+      buildings++
+      lot += slab(x + dx, y + dy, .29, .32, height, color, 5)
+      if (height > 30) lot += slab(x + dx, y + dy, .17, .2, 4, color, height + 5)
     }
+    city += `<g data-lot="${x},${y}" data-buildings="${buildings}">${lot}</g>`
   }
 }
 const bridges = [-2, 1].map(x => slab(x, 0, .22, 1.15, 6, 'white')).join('')
