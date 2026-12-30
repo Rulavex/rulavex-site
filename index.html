@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9ff">
+  <link rel="icon" href="/favicon.ico">
+  <title>Rulavex | Городские данные на карте</title>
+  <meta name="description" content="Как сравнить кварталы, проверить источники и оценить место для бизнеса. Изучите возможности Rulavex на примере схемы Томска.">
+</head>
+<body id="top">
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top" aria-label="Rulavex, на главную"><img src="/rulavex-mark.png" alt="Rulavex"></a>
+      <button class="menu" aria-expanded="false" aria-controls="nav">Меню</button>
+      <nav id="nav" aria-label="Основное меню">
+        <a href="#platform">Платформа</a>
+        <a href="#use-cases">Сценарии</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+      <a class="outline" href="#map">К карте <span aria-hidden="true">↘</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap layout">
+        <div class="copy">
+          <p class="label"><i></i> Геоаналитика для бизнеса</p>
+          <h1>Городские<br>данные<br><em>на карте</em></h1>
+          <p class="lead">Rulavex помогает сравнивать кварталы, оценивать спрос и проверять выводы по источникам.</p>
+          <div class="actions">
+            <a class="primary" href="#platform">Как это работает <span aria-hidden="true">↓</span></a>
+            <a href="#use-cases">Примеры задач</a>
+          </div>
+        </div>
+        <figure id="map" aria-label="Интерактивная схема Томска">
+          <figcaption><strong>Томск</strong> Демонстрационная схема</figcaption>
+          <div class="scene">
+            <svg viewBox="0 0 700 550" aria-hidden="true" id="city"></svg>
+            <div id="signals" role="group" aria-label="Точки на схеме">
+              <button class="pin" aria-pressed="false" aria-label="Университетский кластер" style="left:21.7%;top:50%">A</button>
+              <button class="pin" aria-pressed="true" aria-label="Центральный район" style="left:64.1%;top:40.9%">B</button>
+              <button class="pin" aria-pressed="false" aria-label="Городской сигнал" style="left:64.1%;top:77.3%">C</button>
+            </div>
+          </div>
+          <div class="layers" role="group" aria-label="Слои карты">
+            <label><input type="checkbox" checked value="blocks">Кварталы</label>
+            <label><input type="checkbox" checked value="signals">Сигналы</label>
+            <label><input type="checkbox" checked value="grid">Сетка</label>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <section id="platform" class="wrap section">
+      <p class="label" id="how">Платформа</p>
+      <h2>Как работает Rulavex</h2>
+      <div id="tabs" role="tablist" aria-label="Модули платформы">
+        <button role="tab" id="ai" aria-controls="panel" aria-selected="true">AI</button>
+        <button role="tab" id="data" aria-controls="panel" aria-selected="false" tabindex="-1">Data</button>
+        <button role="tab" id="radar" aria-controls="panel" aria-selected="false" tabindex="-1">Radar</button>
+        <button role="tab" id="api" aria-controls="panel" aria-selected="false" tabindex="-1">API</button>
+      </div>
+      <div id="panel" role="tabpanel" aria-labelledby="ai" tabindex="0">
+        <div><h3></h3><p></p></div>
+        <div class="example"><strong>Пример</strong><p></p></div>
+      </div>
+    </section>
+    <section id="use-cases">
+      <div class="wrap section" id="approach">
+        <p class="label">Сценарии</p>
+        <h2>Задачи для бизнеса</h2>
+        <div class="cases">
+          <a href="#map"><small>01 / Карта</small><h3>Оценить место</h3><p>Выберите точку на схеме и посмотрите, какие кварталы находятся рядом.</p><b>К схеме Томска ↗</b></a>
+          <a href="#platform" data-tab="data"><small>02 / Data</small><h3>Сверить источники</h3><p>Если две таблицы показывают разный спрос, проверьте, за какой период собраны данные в каждой из них.</p><b>О модуле Data ↗</b></a>
+          <a href="#platform" data-tab="ai"><small>03 / AI</small><h3>Проверить гипотезу</h3><p>Спрос вырос только в одном квартале или во всём районе? Уточните, какие показатели стоит сравнить.</p><b>О модуле AI ↗</b></a>
+        </div>
+      </div>
+    </section>
+    <section id="faq" class="wrap section">
+      <h2>Частые вопросы</h2>
+      <div>
+        <details><summary>Что такое Rulavex?</summary><p>Rulavex объединяет городские данные и карту. Команда может сопоставить наблюдения по разным адресам и проверить их по источникам.</p></details>
+        <details><summary>На карте реальные данные о Томске?</summary><p>Нет. Кварталы и точки на схеме условные. По ним нельзя судить о спросе в конкретном районе.</p></details>
+        <details><summary>Как пользоваться схемой?</summary><p>Нажмите на метку, чтобы увидеть название точки. Под картой можно скрыть кварталы, сигналы или сетку. Чтобы вернуть слой, отметьте его снова.</p></details>
+        <details><summary>Можно ли подключить Rulavex по API?</summary><p>Rulavex API предназначен для интеграции с другими системами. Условия доступа зависят от версии. Способ подключения и состав данных нужно согласовать отдельно.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap bar"><a class="brand" href="#top"><img src="/rulavex-mark.png" alt="Rulavex"></a><small>© 2026 Rulavex · Rulytics</small><a href="#top">Наверх ↑</a></div></footer>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
