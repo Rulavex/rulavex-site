@@ -40,19 +40,3 @@ document.querySelectorAll('.layers input').forEach(input => {
   input.onchange = update
   update()
 })
-
-const menu = document.querySelector('.menu')
-function toggleMenu(open) {
-  menu.setAttribute('aria-expanded', open)
-  menu.textContent = open ? 'Закрыть' : 'Меню'
-}
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true')
-document.addEventListener('click', event => {
-  if (event.target !== menu) toggleMenu(false)
-})
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    toggleMenu(false)
-    menu.focus()
-  }
-})

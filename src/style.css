@@ -58,16 +58,11 @@ header,
   border-bottom: 1px solid var(--line)
 }
 
-header {
-  position: relative;
-  z-index: 3
+header .bar {
+  justify-content: center
 }
 
 .bar,
-nav,
-.outline,
-.primary,
-.actions,
 .layers,
 label,
 .label,
@@ -95,38 +90,10 @@ figcaption {
   height: auto
 }
 
-nav {
-  gap: clamp(24px, 3.2vw, 56px)
-}
-
-nav a,
-.actions a,
 footer a {
   display: inline-flex;
   align-items: center;
   min-height: 44px
-}
-
-.outline,
-.primary {
-  gap: 20px;
-  font-weight: 600
-}
-
-.outline {
-  padding: 8px 20px;
-  min-height: 46px
-}
-
-.outline span,
-.primary span {
-  font-size: 21px;
-  line-height: 1
-}
-
-.menu {
-  display: none;
-  padding: 0 14px
 }
 
 .hidden {
@@ -204,18 +171,6 @@ p {
   font-size: clamp(17px, 1.35vw, 20px);
   max-width: 25em;
   text-wrap: pretty
-}
-
-.actions {
-  margin-top: 36px;
-  gap: 26px;
-  font-weight: 600;
-  flex-wrap: wrap;
-  font-size: 15px
-}
-
-.primary {
-  padding: 16px 23px
 }
 
 figure {
@@ -439,12 +394,6 @@ h3 {
   gap: 10px;
 }
 
-.outline,
-.menu {
-  --cover: #e3ecff;
-  color: var(--ink)
-}
-
 [role=tab] {
   --cover: var(--mist);
   color: var(--ink)
@@ -552,8 +501,6 @@ footer small {
 
 @media (hover:hover) {
 
-  nav a:hover,
-  .actions a:not(.primary):hover,
   footer a:hover {
     color: var(--blue)
   }
@@ -617,8 +564,7 @@ footer small {
   }
 
   [role=tabpanel]:not([hidden]),
-  .pin[aria-pressed=true]::after,
-  nav {
+  .pin[aria-pressed=true]::after {
     animation: rise .32s ease-out
   }
 
@@ -649,15 +595,6 @@ footer small {
     grid-template-columns: 44% 56%
   }
 
-  .actions {
-    gap: 16px;
-    font-size: 14px
-  }
-
-  .primary {
-    padding: 15px 16px;
-    gap: 12px
-  }
 }
 
 @media (max-width: 840px) {
@@ -681,10 +618,6 @@ footer small {
 
   .lead {
     max-width: 34em
-  }
-
-  .actions {
-    margin-top: 24px
   }
 
   .bar {
@@ -717,35 +650,6 @@ footer small {
 @media (max-width: 700px) {
   .wrap {
     width: 90%
-  }
-
-  .outline {
-    margin-left: auto;
-    padding: 6px 12px;
-    font-size: 14px;
-    gap: 8px
-  }
-
-  .menu {
-    display: block;
-    order: 1;
-    min-height: 44px;
-    margin-left: 16px;
-    font-size: 14px
-  }
-
-  nav {
-    display: none;
-    position: absolute;
-    inset: 100% 0 auto;
-    padding: 14px 5%;
-    background: white;
-    box-shadow: 0 12px 20px #142b511a;
-    gap: 4px
-  }
-
-  .menu[aria-expanded=true]+nav {
-    display: grid
   }
 
   footer .bar {
@@ -832,25 +736,6 @@ footer small {
 @media (max-width: 360px) {
   .brand {
     width: 102px
-  }
-
-  .menu {
-    margin-left: 8px;
-    padding-inline: 8px
-  }
-
-  .outline {
-    padding-inline: 9px;
-    gap: 5px
-  }
-
-  .actions {
-    gap: 6px
-  }
-
-  .actions a {
-    width: 100%;
-    justify-content: center
   }
 
   label {
