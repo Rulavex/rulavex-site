@@ -114,7 +114,6 @@ footer a {
 }
 
 .outline {
-  border: 1px solid #adbedc;
   padding: 8px 20px;
   min-height: 46px
 }
@@ -417,9 +416,7 @@ h3 {
 
 #tabs {
   display: flex;
-  padding: 5px;
-  background: var(--mist);
-  border-radius: 40px;
+  gap: clamp(8px, 1vw, 16px);
   width: fit-content
 }
 
@@ -431,28 +428,23 @@ h3 {
 
 .sweep {
   --cover: var(--ink);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
+  --fill: var(--blue);
   border-radius: 500px;
-  background: var(--blue);
+  /* A single paint layer keeps both ends solid throughout the diagonal wipe. */
+  background: linear-gradient(60deg, var(--fill) calc(50% - .5px), var(--cover) calc(50% + .5px))
+    100% 50% / calc(200% + 64px) 100% no-repeat;
   color: white;
   font-weight: 700;
   letter-spacing: .01em;
   gap: 10px;
 }
 
-.sweep::before {
-  content: '';
-  position: absolute;
-  inset: 0 -10%;
-  z-index: -1;
-  background: var(--cover);
-  transform: skew(30deg);
+.outline,
+.menu {
+  --cover: #e3ecff;
+  color: var(--ink)
 }
 
-.outline,
-.menu,
 [role=tab] {
   --cover: var(--mist);
   color: var(--ink)
@@ -461,8 +453,8 @@ h3 {
 [aria-selected=true],
 .pin[aria-pressed=true] .sweep {
   --cover: var(--blue);
-  color: white;
-  background: var(--ink)
+  --fill: var(--ink);
+  color: white
 }
 
 .pin .sweep {
@@ -474,12 +466,8 @@ h3 {
 
 .sweep:is(:focus-visible, :active),
 .pin:focus-visible .sweep {
+  background-position: 0 50%;
   color: white
-}
-
-.sweep:is(:focus-visible, :active)::before,
-.pin:focus-visible .sweep::before {
-  transform: translateX(100%)
 }
 
 .sweep:active {
@@ -570,13 +558,10 @@ footer small {
     color: var(--blue)
   }
 
-  .sweep:hover {
+  .sweep:hover,
+  .pin:hover .sweep {
+    background-position: 0 50%;
     color: white
-  }
-
-  .sweep:hover::before,
-  .pin:hover .sweep::before {
-    transform: translateX(100%)
   }
 
   label:hover .check {
@@ -601,11 +586,7 @@ footer small {
   }
 
   .sweep {
-    transition: color .4s, background-color .3s, scale .2s
-  }
-
-  .sweep::before {
-    transition: transform .4s cubic-bezier(.3, 1, .8, 1), background-color .3s
+    transition: color .4s, background-position .4s cubic-bezier(.3, 1, .8, 1), scale .2s
   }
 
   .check {
@@ -750,8 +731,7 @@ footer small {
     order: 1;
     min-height: 44px;
     margin-left: 16px;
-    font-size: 14px;
-    border: 1px solid #adbedc
+    font-size: 14px
   }
 
   nav {
